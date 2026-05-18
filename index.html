@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bebedouro Inteligente | Dashboard IoT</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Banner de Alarme -->
+    <div id="alarm-banner" class="hidden">
+        ⚠️ ERRO CRÍTICO: Falha na leitura do Sensor! Verifique a conexão do ESP32.
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Bebedouro <span>Inteligente</span></h1>
+            <p>Monitoramento IoT em Tempo Real</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Card Temperatura -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>🌡️ Temperatura</h2>
+                </div>
+                <div class="card-body">
+                    <div class="value-display" id="temp-value">25.0<span>°C</span></div>
+                    <div class="status-indicator">
+                        <span class="dot" id="temp-status-dot"></span>
+                        <span id="temp-status-text">Ideal</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Tanque 1 (Bebedouro) -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>💧 Nível Bebedouro (T1)</h2>
+                </div>
+                <div class="card-body">
+                    <div class="value-display" id="tank1-value">80<span>%</span></div>
+                    <!-- Barra de Progresso Visual -->
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="tank1-bar" style="width: 80%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Tanque 2 (Caixa d'Água) -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>🚰 Nível Caixa (T2)</h2>
+                </div>
+                <div class="card-body">
+                    <div class="value-display" id="tank2-value">100<span>%</span></div>
+                    <!-- Barra de Progresso Visual -->
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="tank2-bar" style="width: 100%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Atuadores -->
+            <div class="card atuadores-card">
+                <div class="card-header">
+                    <h2>⚙️ Status dos Atuadores</h2>
+                </div>
+                <div class="card-body actuators-grid">
+                    <div class="actuator">
+                        <div class="actuator-icon" id="valve-icon">🔴</div>
+                        <div class="actuator-info">
+                            <h3>Válvula (Relé 1)</h3>
+                            <p id="valve-status">FECHADA</p>
+                        </div>
+                    </div>
+                    <div class="actuator">
+                        <div class="actuator-icon" id="peltier-icon">🔵</div>
+                        <div class="actuator-info">
+                            <h3>Peltier (Relé 2)</h3>
+                            <p id="peltier-status">DESLIGADO</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status da Nuvem -->
+        <div class="simulation-controls">
+            <h3>🌐 Status da Conexão Nuvem (HiveMQ)</h3>
+            <div style="margin-top: 15px; font-weight: bold; padding: 10px; border-radius: 8px; background: rgba(255,255,255,0.05);" id="mqtt-status">
+                ⏳ Aguardando conexão...
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Script do Paho MQTT -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.1.0/paho-mqtt.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
